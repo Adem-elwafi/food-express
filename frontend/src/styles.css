@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  /* FoodExpress × Foodislice Design Tokens */
+  --color-canvas: #F5F6FA;
+  --color-surface: #FFFFFF;
+  --color-frame: #F3F4F8;
+  --color-border-soft: #ECEEF3;
+
+  --color-coral: #EE5A28;
+  --color-coral-hover: #D94A1A;
+  --color-coral-soft: #FFF0EB;
+  --color-coral-light: #FFD7C9;
+
+  --color-slate-950: #11141C;
+  --color-slate-900: #181C26;
+  --color-slate-800: #232836;
+  --color-slate-700: #2F3648;
+  --color-slate-500: #646D82;
+  --color-slate-400: #9099AD;
+  --color-slate-300: #C3C9D6;
+
+  --color-amber-star: #FBBF24;
+  --color-emerald-ok: #10B981;
+  --color-rose-err: #EF4444;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background-color: #EE5A28;
+  color: #FFFFFF;
+}
+
+/* Custom coral scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F6FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C3C9D6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EE5A28;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+@supports (scrollbar-gutter: stable) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+html.scroll-locked {
+  overflow: hidden !important;
+}
+
+/* Hero Diagonal Split: Vertical split on desktop (>954px), inclined split on <=954px */
+@media (min-width: 955px) {
+  .hero-split-dark {
+    clip-path: polygon(0 0, 55% 0, 40% 100%, 0 100%);
+  }
+  .hero-split-cream {
+    clip-path: polygon(55% 0, 100% 0, 100% 100%, 40% 100%);
+  }
+}
+
+@media (max-width: 954px) {
+  .hero-split-cream {
+    clip-path: polygon(0 0, 100% 0, 100% 38%, 0 43%);
+  }
+  .hero-split-dark {
+    clip-path: polygon(0 43%, 100% 38%, 100% 100%, 0 100%);
+  }
+}
+
+/* Off-thread GPU compositor keyframes for floating ingredient rotations */
+@keyframes spin-cw {
+  from {
+    transform: rotate(var(--start-rot, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--start-rot, 0deg) + 360deg));
+  }
+}
+
+@keyframes spin-ccw {
+  from {
+    transform: rotate(var(--start-rot, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--start-rot, 0deg) - 360deg));
+  }
+}
+
+@keyframes float-item {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-item {
+  animation: float-item 3.2s ease-in-out infinite;
+}
+
+/* Editorial arc numerals for How It Works section */
+.arc-number-stroke {
+  -webkit-text-stroke: 1.5px rgba(238, 90, 40, 0.72);
+}
+
+@media (min-width: 1536px) {
+  .arc-number-stroke {
+    -webkit-text-stroke: 2.2px rgba(238, 90, 40, 0.85);
+  }
+}
+
+/* Tactile film grain overlay */
+.bg-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.text-glow-coral {
+  text-shadow: 0 0 20px rgba(238, 90, 40, 0.35), 0 0 40px rgba(238, 90, 40, 0.16);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

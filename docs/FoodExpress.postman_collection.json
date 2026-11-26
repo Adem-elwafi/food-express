@@ -1,0 +1,263 @@
+{
+  "info": {
+    "_postman_id": "a7f2b1c9-4e32-4b9f-91d0-foodexpress2026",
+    "name": "FoodExpress MEAN Stack API",
+    "description": "Collection Postman officielle pour toutes les routes REST FoodExpress (Modules 1 à 7).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5050/api" },
+    { "key": "token", "value": "" },
+    { "key": "restaurantId", "value": "" },
+    { "key": "dishId", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & Profil",
+      "item": [
+        {
+          "name": "Register Client",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Ali\",\n  \"prenom\": \"Ahmed\",\n  \"email\": \"nouveau.client@foodexpress.tn\",\n  \"telephone\": \"22123456\",\n  \"password\": \"Password123!\",\n  \"confirmation\": \"Password123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"client@foodexpress.tn\",\n  \"password\": \"Password123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/users/profile"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/users/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Ali\",\n  \"prenom\": \"Ahmed\",\n  \"telephone\": \"22999111\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Restaurants & Catégories",
+      "item": [
+        {
+          "name": "List Restaurants (Filtered & Sorted)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/restaurants?isOpen=true&sort=asc&page=1&limit=12"
+          }
+        },
+        {
+          "name": "Get Restaurant Details + Menu",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/restaurants/{{restaurantId}}"
+          }
+        },
+        {
+          "name": "Create Restaurant (Restaurateur/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/restaurants",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Tacos Medina\",\n  \"description\": \"Tacos gratinés au four\",\n  \"adresse\": \"La Soukra\",\n  \"typeCuisine\": \"Fast-Food\",\n  \"fraisLivraison\": 5,\n  \"horaires\": \"11:00 - 23:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories?type=cuisine"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Plats (Dishes)",
+      "item": [
+        {
+          "name": "List Dishes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dishes?restaurant={{restaurantId}}"
+          }
+        },
+        {
+          "name": "Create Dish",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/dishes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Pizza Pepperoni\",\n  \"description\": \"Pepperoni et mozzarella\",\n  \"prix\": 18,\n  \"disponible\": true,\n  \"categorie\": \"CATEGORY_ID\",\n  \"restaurant\": \"{{restaurantId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Dish",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/dishes/{{dishId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prix\": 19,\n  \"disponible\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Dish",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dishes/{{dishId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Commandes & Restaurateur",
+      "item": [
+        {
+          "name": "Create Order (Client)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant\": \"{{restaurantId}}\",\n  \"articles\": [{ \"plat\": \"{{dishId}}\", \"quantite\": 2 }],\n  \"adresseLivraison\": \"Avenue Habib Bourguiba, Tunis\",\n  \"modePaiement\": \"livraison\",\n  \"remarque\": \"Sans oignons\"\n}"
+            }
+          }
+        },
+        {
+          "name": "My Orders (Client)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/orders/my-orders"
+          }
+        },
+        {
+          "name": "Restaurant Orders (Restaurateur)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/orders/restaurant"
+          }
+        },
+        {
+          "name": "Restaurant KPIs (Restaurateur)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/orders/restaurant/stats"
+          }
+        },
+        {
+          "name": "Update Order Status (Restaurateur)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"statut\": \"acceptee\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Administration",
+      "item": [
+        {
+          "name": "Global Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "Toggle User Active",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/users/USER_ID/toggle"
+          }
+        },
+        {
+          "name": "Validate / Suspend Restaurant",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/restaurants/{{restaurantId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isSuspended\": false,\n  \"isValidated\": true\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
