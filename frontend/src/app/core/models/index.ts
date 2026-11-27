@@ -1,4 +1,5 @@
 export type UserRole = 'client' | 'restaurateur' | 'admin';
+export type RestaurateurStatus = 'none' | 'pending' | 'approved' | 'rejected';
 
 export interface User {
   _id: string;
@@ -7,6 +8,7 @@ export interface User {
   email: string;
   telephone: string;
   role: UserRole;
+  restaurateurStatus?: RestaurateurStatus;
   isActive: boolean;
   createdAt?: string;
 }
@@ -24,6 +26,7 @@ export interface RegisterPayload {
   telephone: string;
   password: string;
   confirmation: string;
+  requestRestaurateur?: boolean;
 }
 
 export interface Restaurant {

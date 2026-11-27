@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const mongoose = require('mongoose');
 const request = require('supertest');
 const { connectDB, disconnectDB } = require('../config/database');
@@ -212,5 +214,88 @@ describe('A3: Auth, Users, Categories & Admin API', () => {
       .delete(`/api/categories/${categoryId}`)
       .set('Authorization', `Bearer ${adminToken}`);
     expect(catDel.status).toBe(200);
+  });
+
+  it('registers a restaurateur request as client+pending and allows admin approval', async () => {
+    const reqRes = await request(app).post('/api/auth/register').send({
+      nom: 'Trabelsi',
+      prenom: 'Sami',
+      email: 'sami.resto@foodexpress.tn',
+      telephone: '25111222',
+      password: 'Password123!',
+      confirmation: 'Password123!',
+      requestRestaurateur: true,
+    });
+
+    expect(reqRes.status).toBe(201);
+    expect(reqRes.body.user.role).toBe('client');
+    expect(reqRes.body.user.restaurateurStatus).toBe('pending');
+    expect(reqRes.body.message).toContain('en attente de validation');
+
+    const candidateId = reqRes.body.user._id;
+
+    const approveRes = await request(app)
+      .patch(`/api/users/${candidateId}/restaurateur-request`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ action: 'approve' });
+
+    expect(approveRes.status).toBe(200);
+    expect(approveRes.body.user.role).toBe('restaurateur');
+    expect(approveRes.body.user.restaurateurStatus).toBe('approved');
+  });
+
+  it('allows admin to update any user role, blocks self-role change and client calls', async () => {
+    const clientAttempt = await request(app)
+      .patch(`/api/users/${clientId}/role`)
+      .set('Authorization', `Bearer ${clientToken}`)
+      .send({ role: 'admin' });
+    expect(clientAttempt.status).toBe(403);
+
+    const selfAttempt = await request(app)
+      .patch(`/api/users/${adminId}/role`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ role: 'client' });
+    expect(selfAttempt.status).toBe(400);
+
+    const promoteRes = await request(app)
+      .patch(`/api/users/${clientId}/role`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ role: 'restaurateur' });
+    expect(promoteRes.status).toBe(200);
+    expect(promoteRes.body.user.role).toBe('restaurateur');
+    expect(promoteRes.body.user.restaurateurStatus).toBe('approved');
+
+    // Revert back to client
+    const revertRes = await request(app)
+      .patch(`/api/users/${clientId}/role`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ role: 'client' });
+    expect(revertRes.status).toBe(200);
+    expect(revertRes.body.user.role).toBe('client');
+  });
+
+  it('uploads a valid image via POST /api/upload for restaurateur/admin and rejects non-images', async () => {
+    const tinyPngDataUrl =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+    const okRes = await request(app)
+      .post('/api/upload')
+      .set('Authorization', `Bearer ${restToken}`)
+      .send({ dataUrl: tinyPngDataUrl, filename: 'pixel.png' });
+
+    expect(okRes.status).toBe(201);
+    expect(okRes.body.path).toMatch(/^\/uploads\/.+\.png$/);
+    expect(okRes.body.url).toContain(okRes.body.path);
+
+    // Clean up uploaded test file
+    const savedFile = path.join(__dirname, '..', okRes.body.path.replace(/^\//, ''));
+    expect(fs.existsSync(savedFile)).toBe(true);
+    fs.unlinkSync(savedFile);
+
+    const badRes = await request(app)
+      .post('/api/upload')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ dataUrl: 'data:text/plain;base64,SGVsbG8=', filename: 'hello.txt' });
+    expect(badRes.status).toBe(400);
   });
 });

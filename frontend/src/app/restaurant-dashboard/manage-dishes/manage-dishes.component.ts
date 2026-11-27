@@ -131,7 +131,7 @@ import { AppShellComponent } from '../../shared/app-shell/app-shell.component';
       <!-- Add/Edit Dish Modal -->
       @if (modalOpen()) {
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div class="w-full max-w-lg bg-white rounded-3xl border border-[#ECEEF3] p-6 sm:p-8 shadow-2xl space-y-4">
+          <div class="w-full max-w-lg bg-white rounded-3xl border border-[#ECEEF3] p-6 sm:p-8 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between">
               <h3 class="font-display font-extrabold text-xl text-[#181C26]">
                 {{ editingDishId() ? 'Modifier le Plat' : 'Nouveau Plat' }}
@@ -165,9 +165,48 @@ import { AppShellComponent } from '../../shared/app-shell/app-shell.component';
                 </div>
               </div>
 
-              <div>
-                <label class="block text-xs font-bold mb-1">Image du plat</label>
-                <select formControlName="image" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6FA] border border-[#ECEEF3] text-sm">
+              <div class="space-y-2.5">
+                <label class="block text-xs font-bold">Image du plat</label>
+
+                <div class="flex items-center gap-3">
+                  @if (dishForm.controls.image.value) {
+                    <img
+                      [src]="dishForm.controls.image.value"
+                      alt="Aperçu du plat"
+                      class="w-16 h-16 rounded-2xl object-cover border border-[#ECEEF3] bg-[#F5F6FA] shrink-0"
+                    />
+                  }
+                  <div class="flex-1 space-y-2">
+                    <label
+                      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFF0EB] hover:bg-[#EE5A28] text-[#EE5A28] hover:text-white border border-[#EE5A28]/25 text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      <span>{{ uploadingImage() ? 'Import en cours...' : 'Importer une image (PNG, JPG, WEBP)' }}</span>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        (change)="onImageSelected($event)"
+                        [disabled]="uploadingImage()"
+                        class="hidden"
+                      />
+                    </label>
+                    @if (uploadError()) {
+                      <p class="text-[11px] text-rose-600 font-medium">{{ uploadError() }}</p>
+                    }
+                  </div>
+                </div>
+
+                <input
+                  type="text"
+                  formControlName="image"
+                  placeholder="URL de l'image ou chemin /assets/..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#F5F6FA] border border-[#ECEEF3] text-xs focus:outline-none focus:border-[#EE5A28]"
+                />
+
+                <select
+                  (change)="onPresetImageChange($event)"
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#F5F6FA] border border-[#ECEEF3] text-xs text-[#646D82]"
+                >
+                  <option value="">Ou choisir une image studio prédéfinie...</option>
                   @for (img of imageOptions; track img.path) {
                     <option [value]="img.path">{{ img.label }}</option>
                   }
@@ -207,6 +246,8 @@ export class ManageDishesComponent implements OnInit {
   readonly dishes = signal<Dish[]>([]);
   readonly modalOpen = signal(false);
   readonly editingDishId = signal<string | null>(null);
+  readonly uploadingImage = signal(false);
+  readonly uploadError = signal<string | null>(null);
 
   selectedRestId = '';
   newCategoryName = '';
@@ -277,6 +318,7 @@ export class ManageDishesComponent implements OnInit {
   }
 
   openDishModal(dish?: Dish): void {
+    this.uploadError.set(null);
     if (dish) {
       this.editingDishId.set(dish._id);
       const catId = typeof dish.categorie === 'string' ? dish.categorie : dish.categorie._id;
@@ -335,5 +377,46 @@ export class ManageDishesComponent implements OnInit {
       next: () => this.dishes.update((list) => list.filter((d) => d._id !== id)),
       error: () => {},
     });
+  }
+
+  onPresetImageChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    if (select.value) {
+      this.dishForm.patchValue({ image: select.value });
+      select.value = '';
+    }
+  }
+
+  onImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    this.uploadError.set(null);
+    if (file.size > 5 * 1024 * 1024) {
+      this.uploadError.set("L'image ne doit pas dépasser 5 Mo.");
+      input.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+      if (!dataUrl) return;
+      this.uploadingImage.set(true);
+      this.api.uploadImage(dataUrl, file.name).subscribe({
+        next: (res) => {
+          this.uploadingImage.set(false);
+          this.dishForm.patchValue({ image: res.url });
+          input.value = '';
+        },
+        error: (err) => {
+          this.uploadingImage.set(false);
+          this.uploadError.set(err?.error?.message || "Erreur lors de l'import de l'image.");
+          input.value = '';
+        },
+      });
+    };
+    reader.readAsDataURL(file);
   }
 }

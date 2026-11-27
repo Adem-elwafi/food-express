@@ -37,6 +37,11 @@ const userSchema = new mongoose.Schema(
       enum: ['client', 'restaurateur', 'admin'],
       default: 'client',
     },
+    restaurateurStatus: {
+      type: String,
+      enum: ['none', 'pending', 'approved', 'rejected'],
+      default: 'none',
+    },
     isActive: {
       type: Boolean,
       default: true,

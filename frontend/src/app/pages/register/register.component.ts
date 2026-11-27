@@ -39,11 +39,54 @@ function matchPasswords(group: AbstractControl): ValidationErrors | null {
         </div>
 
         <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[#181C26] mb-1">
-          Créer un compte Client
+          {{ requestRestaurateur() ? 'Demander un compte Restaurateur' : 'Créer un compte Client' }}
         </h1>
-        <p class="text-sm text-[#646D82] mb-6">
+        <p class="text-sm text-[#646D82] mb-5">
           Inscrivez-vous pour découvrir nos restaurants et commander en ligne.
         </p>
+
+        <!-- Account Type Selector -->
+        <div class="mb-5">
+          <label class="block text-xs font-bold text-[#2F3648] mb-2">Type de compte</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-[#F5F6FA] border border-[#ECEEF3]">
+            <button
+              type="button"
+              (click)="requestRestaurateur.set(false)"
+              class="py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer"
+              [class]="
+                !requestRestaurateur()
+                  ? 'bg-[#EE5A28] text-white shadow-sm'
+                  : 'text-[#646D82] hover:text-[#181C26]'
+              "
+            >
+              Client
+            </button>
+            <button
+              type="button"
+              (click)="requestRestaurateur.set(true)"
+              class="py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer"
+              [class]="
+                requestRestaurateur()
+                  ? 'bg-[#EE5A28] text-white shadow-sm'
+                  : 'text-[#646D82] hover:text-[#181C26]'
+              "
+            >
+              Restaurateur (validation admin)
+            </button>
+          </div>
+
+          @if (requestRestaurateur()) {
+            <div class="mt-3 p-3.5 rounded-2xl bg-[#FFF0EB] border border-[#EE5A28]/25 text-[#B93E14] text-xs font-medium leading-relaxed">
+              Votre compte sera créé en tant que Client et passera Restaurateur dès validation par l’administrateur.
+            </div>
+          }
+        </div>
+
+        @if (successMsg()) {
+          <div class="mb-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
+            {{ successMsg() }}
+          </div>
+        }
 
         @if (errorMsg()) {
           <div class="mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
@@ -126,7 +169,13 @@ function matchPasswords(group: AbstractControl): ValidationErrors | null {
             [disabled]="loading() || form.invalid"
             class="w-full py-3.5 rounded-xl bg-[#EE5A28] hover:bg-[#D94A1A] disabled:bg-[#C3C9D6] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-[#EE5A28]/20 cursor-pointer"
           >
-            {{ loading() ? 'Création du compte...' : 'Créer Mon Compte Client' }}
+            {{
+              loading()
+                ? 'Création du compte...'
+                : requestRestaurateur()
+                  ? 'Créer & Demander Accès Restaurateur'
+                  : 'Créer Mon Compte Client'
+            }}
           </button>
         </form>
       </div>
@@ -140,6 +189,8 @@ export class RegisterComponent {
 
   readonly loading = signal(false);
   readonly errorMsg = signal<string | null>(null);
+  readonly successMsg = signal<string | null>(null);
+  readonly requestRestaurateur = signal(false);
 
   readonly form = this.fb.nonNullable.group(
     {
@@ -157,11 +208,22 @@ export class RegisterComponent {
     if (this.form.invalid) return;
     this.loading.set(true);
     this.errorMsg.set(null);
+    this.successMsg.set(null);
 
-    this.auth.register(this.form.getRawValue()).subscribe({
-      next: () => {
+    const payload = {
+      ...this.form.getRawValue(),
+      requestRestaurateur: this.requestRestaurateur(),
+    };
+
+    this.auth.register(payload).subscribe({
+      next: (res) => {
         this.loading.set(false);
-        this.router.navigate(['/restaurants']);
+        if (this.requestRestaurateur() && res.message) {
+          this.successMsg.set(res.message);
+          setTimeout(() => this.router.navigate(['/restaurants']), 1800);
+        } else {
+          this.router.navigate(['/restaurants']);
+        }
       },
       error: (err) => {
         this.loading.set(false);

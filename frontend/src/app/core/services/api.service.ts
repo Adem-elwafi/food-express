@@ -13,6 +13,7 @@ import {
   Restaurant,
   RestaurateurStats,
   User,
+  UserRole,
 } from '../models';
 
 @Injectable({ providedIn: 'root' })
@@ -168,6 +169,30 @@ export class ApiService {
 
   toggleUserActive(id: string): Observable<{ user: User; message: string }> {
     return this.http.patch<{ user: User; message: string }>(`${this.base}/users/${id}/toggle`, {});
+  }
+
+  updateUserRole(id: string, role: UserRole): Observable<{ user: User; message: string }> {
+    return this.http.patch<{ user: User; message: string }>(`${this.base}/users/${id}/role`, {
+      role,
+    });
+  }
+
+  reviewRestaurateurRequest(
+    id: string,
+    action: 'approve' | 'reject'
+  ): Observable<{ user: User; message: string }> {
+    return this.http.patch<{ user: User; message: string }>(
+      `${this.base}/users/${id}/restaurateur-request`,
+      { action }
+    );
+  }
+
+  // ── Media Upload ──
+  uploadImage(dataUrl: string, filename: string): Observable<{ url: string; path: string }> {
+    return this.http.post<{ url: string; path: string }>(`${this.base}/upload`, {
+      dataUrl,
+      filename,
+    });
   }
 
   getAdminStats(): Observable<AdminStats> {

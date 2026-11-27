@@ -94,4 +94,85 @@ async function toggleUserActive(req, res, next) {
   }
 }
 
-module.exports = { getProfile, updateProfile, changePassword, getAllUsers, toggleUserActive };
+const VALID_ROLES = ['client', 'restaurateur', 'admin'];
+const VALID_RESTAURATEUR_STATUSES = ['none', 'pending', 'approved', 'rejected'];
+
+async function updateUserRole(req, res, next) {
+  try {
+    const { role, restaurateurStatus } = req.body || {};
+    if (!VALID_ROLES.includes(role)) {
+      return res.status(400).json({ message: 'Rôle invalide (client, restaurateur ou admin requis).' });
+    }
+
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ message: 'Utilisateur introuvable.' });
+    }
+
+    if (user._id.equals(req.user._id)) {
+      return res.status(400).json({ message: 'Vous ne pouvez pas modifier votre propre rôle.' });
+    }
+
+    user.role = role;
+    if (restaurateurStatus && VALID_RESTAURATEUR_STATUSES.includes(restaurateurStatus)) {
+      user.restaurateurStatus = restaurateurStatus;
+    } else if (role === 'restaurateur') {
+      user.restaurateurStatus = 'approved';
+    } else if (role === 'client' && user.restaurateurStatus === 'pending') {
+      user.restaurateurStatus = 'rejected';
+    }
+
+    await user.save();
+
+    res.json({
+      user: user.toJSON(),
+      message: `Rôle mis à jour en ${role} avec succès`,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function reviewRestaurateurRequest(req, res, next) {
+  try {
+    const { action } = req.body || {};
+    if (action !== 'approve' && action !== 'reject') {
+      return res.status(400).json({ message: "Action invalide ('approve' ou 'reject' requis)." });
+    }
+
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ message: 'Utilisateur introuvable.' });
+    }
+
+    if (action === 'approve') {
+      user.role = 'restaurateur';
+      user.restaurateurStatus = 'approved';
+    } else {
+      user.role = 'client';
+      user.restaurateurStatus = 'rejected';
+    }
+
+    await user.save();
+
+    res.json({
+      user: user.toJSON(),
+      message:
+        action === 'approve'
+          ? 'Demande Restaurateur acceptée avec succès'
+          : 'Demande Restaurateur refusée',
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = {
+  getProfile,
+  updateProfile,
+  changePassword,
+  getAllUsers,
+  toggleUserActive,
+  updateUserRole,
+  reviewRestaurateurRequest,
+};

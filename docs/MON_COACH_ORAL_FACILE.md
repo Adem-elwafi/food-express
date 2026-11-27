@@ -1,7 +1,12 @@
-# 🎤 MON COACH ORAL FACILE — Soutenance FoodExpress
+# 🎤 MON COACH ORAL FACILE — Soutenance FoodExpress (10 Slides)
 
 > **Objectif pour Adem :** Parler calme, clair et naturel en français, **sans rien apprendre par cœur**.  
-> Tu lis les mots clés **directement sur la slide** + tu ajoutes juste **2 à 4 petits mots faciles**.
+> Tu lis les mots clés **directement sur la slide** + tu ajoutes juste **2 à 4 petits mots faciles**.  
+> **Important (règle de Mme Souissi) :** Tu présentes les **Slides 1 à 3**, ET tu as ici une réponse simple d’**1 phrase** sur les **Slides 4 à 10** pour répondre facilement à n’importe quelle question sur tout le projet.
+
+- **Lien Canva Présentation (10 Slides) :** https://canva.link/3ytrfd41bjkpsgc  
+- **Encadrante :** Mme Souissi Nour El Houda (ISET 2026/2027)  
+- **Équipe :** **Adem Elwafi** · **Molka Bejaoui** · **Farah Brayek** · **Amal Benjamaa**
 
 ---
 
@@ -11,252 +16,166 @@ Quand tu es devant **Mme Souissi Nour El Houda**, tu n’as pas besoin de faire 
 Le visuel de ta slide fait **70 % du travail** à ta place.
 
 ### Le truc en 3 étapes :
-1. **Regarde la slide et lis le mot en gras** à voix haute (ex. : `« 7 Modules complets »`, `« Angular 22 »`, `« MongoDB »`).
+1. **Regarde la slide et lis le mot en gras** à voix haute (ex. : `« Problématique »`, `« 3 Acteurs »`, `« 7 Modules »`).
 2. **Fais une petite pause d’1 seconde** à chaque barre **`/`** pour respirer calmement.
-3. **Ajoute 3 à 5 petits mots simples** pour relier (ex. : `« pour gérer toute la plateforme »`, `« qui parle avec le serveur »`).
-
-> **Exemple réel :**  
-> Slide : `Angular 22 (SPA)` ↔ `Node.js / Express.js (JWT & RBAC)` ↔ `MongoDB`  
-> Ce que tu dis :  
-> *« Ici, nous avons **Angular 22** / côté client, / qui communique avec **Node.js et Express.js** / pour la sécurité, / et **MongoDB** / pour les données. »*
-
----
+3. **Ajoute 3 à 5 petits mots simples** pour relier (ex. : `« pour éviter les erreurs »`, `« et assurer la sécurité »`).
 
 ### 6 Phrases-Ponts Faciles (à garder en tête)
-
-Tu peux utiliser ces 6 petites phrases partout pendant la présentation :
-
-1. **« Comme vous voyez ici... »** *(pour montrer un chiffre ou une capture d’écran)*
-2. **« Côté données, nous avons... »** *(pour parler de MongoDB ou du Snapshot)*
-3. **« Tout est vérifié par... »** *(pour parler des tests ou de la sécurité serveur)*
-4. **« Par exemple... »** *(pour donner un exemple simple comme Pizza House ou 38 DT)*
-5. **« En résumé... »** *(pour conclure une slide en 5 mots)*
-6. **« Pour la suite, je passe la parole à... »** *(pour passer la main à Farah, Molka ou Amal)*
+1. **« Comme vous voyez ici... »** *(pour montrer une carte ou une capture d’écran)*
+2. **« Le problème est simple... »** *(pour expliquer la problématique)*
+3. **« Notre solution permet de... »** *(pour expliquer l’utilité d’une fonctionnalité)*
+4. **« Tout est vérifié côté serveur... »** *(pour la sécurité et les 31 tests)*
+5. **« Par exemple... »** *(pour citer Pizza House, 38 DT ou Calzone Truffe)*
+6. **« Pour la suite, je passe la parole à... »** *(pour passer la main à Molka)*
 
 ### 3 Réflexes de Pro (anti-stress)
-- **Parle lentement :** En soutenance, parler doucement donne tout de suite l’air très sûr de soi.
-- **Respire sur chaque `/` :** Le symbole `/` dans ce guide = 1 seconde de silence. C’est ton meilleur ami.
-- **Montre l’écran avec la main ou la souris :** Quand tu montres la slide du doigt, tout le monde regarde la slide, pas tes notes.
+- **Parle lentement :** Parler doucement donne tout de suite l’air très sûr de soi.
+- **Respire sur chaque `/` :** Le symbole `/` = 1 seconde de silence.
+- **Montre l’écran avec la main ou la souris :** Quand tu montres la slide, le jury regarde la slide, pas tes notes.
 
 ---
 
-## 2. Guide Complet Slide par Slide (Slides 1 à 9)
+## 2. Tes Slides en Détail — ADEM ELWAFI (Slides 1 à 3)
 
-> **Répartition de l’équipe :**  
-> - **Slides 1 à 3 :** **Adem Elwafi** *(détail renforcé ci-dessous)*  
-> - **Slides 4 à 5 :** **Farah Brayek**  
-> - **Slides 6 à 7 :** **Molka Bejaoui**  
-> - **Slides 8 à 9 :** **Amal Benjamaa**
+> **Répartition officielle de l’équipe (10 slides) :**  
+> - **Slides 1 à 3 :** **Adem Elwafi** *(Couverture · 1. Présentation du projet · 2. Acteurs & Besoins)*  
+> - **Slides 4 à 5 :** **Molka Bejaoui** *(3. Fonctionnalités : Client, Restaurateur & Admin)*  
+> - **Slides 6 à 7 :** **Farah Brayek** *(4. Choix technologiques · Sécurité serveur & 31 Tests)*  
+> - **Slides 8 à 10 + Démo :** **Amal Benjamaa** *(5. Démo Live p. 15 · 6. Conclusion, Bilan & Perspectives V2)*
 
 ---
 
-### 🟦 SLIDE 1 — Couverture (ADEM)
+### 🟦 SLIDE 1 — Couverture : `FoodExpress — Commander. Suivre. Livrer.` (ADEM · ~35s)
 
 **Ce qui est écrit sur la slide (à lire tel quel) :**
 - **FoodExpress** — **Commander. Suivre. Livrer.**
-- **Équipe :** Adem Elwafi, Farah Brayek, Molka Bejaoui, Amal Benjamaa
-- **Encadrante :** Mme Souissi Nour El Houda
-- **Stack MEAN 2026/2027**
+- **Plateforme Full Stack de commande et livraison de repas (MEAN Stack)**
+- **Adem Elwafi · Molka Bejaoui · Farah Brayek · Amal Benjamaa**
+- **Mme Souissi Nour El Houda** · **ISET 2026/2027**
+- À droite : **vraie capture** de la page d’accueil Desktop (`Artisan Smash Burger — 18 DT`).
 
-**Astuce « Lire + ajouter quelques mots » (ton texte exact) :**
+**Ton script facile (avec pauses `/`) :**
 > « Bonjour **Mme Souissi Nour El Houda**. /  
 > Voici **FoodExpress** : / **Commander. Suivre. Livrer.** /  
-> Notre équipe est composée de **Farah Brayek**, **Molka Bejaoui**, **Amal Benjamaa** / et moi-même, **Adem Elwafi**. /  
-> Comme vous voyez à droite, / c’est une vraie application **Stack MEAN** / déjà fonctionnelle. »
+> C’est notre plateforme **Full Stack MEAN** / de commande et livraison de repas. /  
+> Notre équipe est composée de **Molka Bejaoui**, **Farah Brayek**, **Amal Benjamaa** / et moi-même, **Adem Elwafi**. /  
+> Comme vous voyez à droite, / voici la vraie page d’accueil de notre application. »
 
-**Phrase de transition simple :**
-> « Je commence par vous présenter / nos chiffres clés. »
-
-**Explication en français simple :**  
-Tu dis bonjour à l’encadrante, tu présentes l’équipe et tu montres la vraie capture d’écran de la page d’accueil dès la première seconde pour montrer que le projet est concret et soigné.
+**Transition simple :**
+> « Je commence par la **présentation du projet**. »
 
 ---
 
-### 🟦 SLIDE 2 — `FoodExpress en Chiffres.` (ADEM)
+### 🟦 SLIDE 2 — `1. Présentation du projet` (ADEM · ~50s)
 
-**Ce qui est écrit sur la slide (à lire tel quel) :**
-- **FoodExpress en Chiffres.**
-- **7** Modules complets | **12** Règles métier serveur | **31** Tests automatisés **PASS** | **6** Jours de réalisation
-- **Une plateforme complète, testée et prête à l’emploi.**
+**Ce qui est écrit sur la slide (3 cartes) :**
+1. **Problématique :** **Commandes dispersées** · **Erreurs de calcul de prix** · **Zéro suivi en temps réel**
+2. **Solution FoodExpress :** **Plateforme Full Stack centralisée** — *Relie Client, Restaurateur et Administrateur*
+3. **Valeur ajoutée vs marché :** **Facture Live 3 colonnes** · **Sécurité anti-triche** *(100 % serveur + Snapshot prix)* · **Zéro commission opaque** · **UX rapide · Passer l'intro**
 
-**Astuce « Lire + ajouter quelques mots » (ton texte exact) :**
-> « Voici **FoodExpress en chiffres**. /  
-> D’abord, **7 modules complets**, / de la connexion jusqu’au tableau de bord admin. /  
-> Ensuite, **12 règles métier côté serveur**, / pour bloquer toute triche. /  
-> Puis, **31 tests automatisés PASS**, / qui vérifient que tout marche. /  
-> Le tout réalisé en **6 jours**. /  
-> En résumé : / **une plateforme complète, testée et prête à l’emploi.** »
+**Ton script facile (avec pauses `/`) :**
+> « **1. Présentation du projet.** /  
+> D’abord, la **problématique** : / aujourd’hui, beaucoup de commandes sont **dispersées**, / il y a des **erreurs de prix**, / et **zéro suivi en temps réel**. /  
+> Ensuite, notre **solution FoodExpress** : / une **plateforme Full Stack centralisée** / qui relie **Client, Restaurateur et Administrateur**. /  
+> Enfin, notre **valeur ajoutée** par rapport au marché : /  
+> une **Facture Live en 3 colonnes**, /  
+> une **sécurité anti-triche 100 % serveur** avec **Snapshot des prix**, /  
+> **zéro commission opaque**, /  
+> et une **UX rapide** grâce au bouton **Passer l’intro**. »
 
-**Phrase de transition simple :**
-> « Voyons maintenant / comment l’application est structurée / techniquement. »
-
-**Explication en français simple :**  
-En 4 grands chiffres, tu prouves que FoodExpress n’est pas un petit bricolage : il y a toutes les fonctionnalités demandées, la sécurité côté serveur, des tests qui passent à 100 %, et le tout en 6 jours de travail organisé.
-
----
-
-### 🟦 SLIDE 3 — `Architecture MEAN & Modèle Snapshot` (ADEM)
-
-**Ce qui est écrit sur la slide (à lire tel quel) :**
-- **Architecture MEAN & Modèle Snapshot**
-- **Angular 22 (SPA)** ↔ **Node.js / Express.js (JWT & RBAC)** ↔ **MongoDB** (`User · Restaurant · Category · Dish · Order` — `ownerId, restaurantId, categoryId, clientId`)
-- **Pattern Snapshot des prix dans `Order.items[]` : historique financier immuable**
-
-**Astuce « Lire + ajouter quelques mots » (ton texte exact) :**
-> « Comme vous voyez ici, / notre **architecture MEAN** a trois blocs. /  
-> À gauche, **Angular 22**, / protégé par **authGuard** et **roleGuard**. /  
-> Au milieu, **Node.js et Express.js**, / avec **JWT** et **RBAC** pour les rôles. /  
-> Côté données, nous avons **MongoDB** / avec **5 collections** reliées entre elles : / **User, Restaurant, Category, Dish et Order**. /  
-> Et un point très important en bas : / le **Pattern Snapshot** dans **Order.items**. /  
-> Par exemple, / si un plat change de prix demain, / les anciennes factures restent **immuables**. »
-
-**Phrase de transition simple :**
-> « Pour la suite sur la **sécurité** et les **tests**, / je passe la parole à **Farah**. »
-
-**Explication en français simple :**  
-- **3 blocs :** Le navigateur (Angular 22), le serveur (Node.js / Express.js) et la base de données (MongoDB).  
-- **Les 5 collections :** Elles correspondent exactement au diagramme UML (`User`, `Restaurant`, `Category`, `Dish`, `Order`) reliées par leurs identifiants (`ownerId`, `restaurantId`, `categoryId`, `clientId`).  
-- **Le Pattern Snapshot :** Quand un client passe commande, on copie le nom et le prix du plat *dans* la commande. Comme ça, si le restaurateur augmente ses prix plus tard, la facture d’hier ne change jamais.
+**Transition simple :**
+> « Voyons maintenant / **les acteurs et les besoins**. »
 
 ---
 
-### 🟩 SLIDE 4 — `Sécurité Anti-Triche & 6 États` *(Farah Brayek)*
+### 🟦 SLIDE 3 — `2. Acteurs & Besoins` (ADEM · ~55s)
 
-**Ce qui est écrit sur la slide :**
-- **Sécurité Anti-Triche & 6 États**
-- **100 % du total TTC recalculé côté serveur depuis MongoDB**
-- Cycle : **1 En attente** → **2 Acceptée** → **3 En préparation** → **4 En livraison** → **5 Livrée** *(en vert)* | et **1 En attente** → **6 Annulée** *(en rouge)*
+**Ce qui est écrit sur la slide (3 colonnes) :**
+1. **Acteurs :** **Client** · **Restaurateur** · **Administrateur (RBAC)**
+2. **Besoins fonctionnels (7 modules) :** `01 Auth/RBAC` · `02 Catalogue` · `03 Menus` · `04 Panier` · `05 Commandes 6 états` · `06 Dashboard Pro` · `07 Modération Admin`
+3. **Besoins non fonctionnels :** **Ergonomie** · **Responsive 390px** · **Sécurité JWT/bcrypt** · **Performance pagination** · **Maintenabilité** · **Fiabilité (31 tests)**
 
-**Astuce « Lire + ajouter quelques mots » (pour suivre facilement) :**
-> « Ici, **100 % du total** est recalculé **côté serveur depuis MongoDB**. / On ne fait jamais confiance au navigateur. / Et chaque commande suit **6 états** : / de **En attente** jusqu’à **Livrée**, / ou **Annulée** dès le début si besoin. »
+**Ton script facile (avec pauses `/`) :**
+> « **2. Acteurs et Besoins.** /  
+> À gauche, nous avons **3 acteurs** gérés par **RBAC** : / le **Client**, le **Restaurateur** et l’**Administrateur**. /  
+> Au centre, nos **7 besoins fonctionnels** : /  
+> **Auth/RBAC**, **Catalogue**, **Menus**, **Panier**, / **Commandes en 6 états**, **Dashboard Pro** et **Modération Admin**. /  
+> À droite, nos **6 besoins non fonctionnels** : /  
+> **Ergonomie**, **Responsive 390px**, **Sécurité JWT et bcrypt**, / **Performance** avec la pagination, **Maintenabilité**, / et **Fiabilité**, prouvée par **31 tests**. »
 
-**Transition :** *Farah continue directement sur la slide 5 (les preuves par les tests).*
-
-**Explication en français simple :**  
-Même si quelqu’un modifie le prix dans son navigateur (DevTools), le serveur l’ignore et recalcule le vrai total depuis MongoDB. Une commande avancée ou livrée (`5 Livrée`) ne peut jamais être annulée (`6 Annulée` part uniquement de `1 En attente`).
-
----
-
-### 🟩 SLIDE 5 — `31 / 31 Tests Automatisés` *(Farah Brayek)*
-
-**Ce qui est écrit sur la slide :**
-- **31 / 31 Tests Automatisés** — *Qualité vérifiée. Déploiement en confiance.*
-- **13** Tests API (`Jest, Supertest, mongodb-memory-server`)
-- **18** Tests Front (`Angular Vitest`)
-- **0** Erreur au build de production
-- Capture réelle du terminal avec les 31 tests passés.
-
-**Astuce « Lire + ajouter quelques mots » :**
-> « Tout est vérifié par **31 tests automatisés**. / **13 tests API** avec Jest et **mongodb-memory-server**, / **18 tests Front** avec Angular Vitest, / et **0 erreur** au build de production. »
-
-**Transition :** *Farah passe la parole à **Molka** pour l’interface et le parcours client.*
-
-**Explication en français simple :**  
-Au lieu de juste dire « ça marche », l’équipe montre la vraie capture du terminal prouvant que le back-end (13 tests) et le front-end (18 tests) passent automatiquement sans erreur.
+**Transition simple vers Molka :**
+> « Pour la suite sur **les fonctionnalités**, / je passe la parole à **Molka**. »
 
 ---
 
-### 🟨 SLIDE 6 — `Design Éditorial & Mobile First.` *(Molka Bejaoui)*
+## 3. Maîtriser Tout le Projet (Slides 4 à 10 — Résumé Facile + Réponse Q&A en 1 Phrase)
 
-**Ce qui est écrit sur la slide :**
-- **Design Éditorial & Mobile First.**
-- **Intro** : Preloader · `Passer l'intro →`
-- **GSAP** : Animations · `Lenis & scroll fluide`
-- **390px** : Responsive · `Optimisé mobile`
-- Captures réelles Desktop + Mobile côte à côte.
+> **Pourquoi cette section est importante :** Mme Souissi peut te poser une question sur la partie de Molka, Farah ou Amal. Avec ces **1 phrase par slide**, tu sais répondre calmement à TOUT !
 
-**Astuce « Lire + ajouter quelques mots » :**
-> « Côté design, nous avons une **Intro** avec un **Preloader** / et un bouton **Passer l’intro**. / Des animations **GSAP** et **Lenis** pour la fluidité. / Et un affichage **Responsive 390px** / comme vous voyez sur les deux captures. »
+### 🟨 SLIDE 4 — `3.1 Fonctionnalités : Parcours client` *(Molka)*
+- **Idée clé :** Filtres instantanés (ville, cuisine, note), blocage automatique du plat épuisé (`Calzone Truffe`), Facture Live 3 colonnes (`38 DT`).
+- **Si on te questionne :**  
+  > *« Le client filtre vite, / ne peut pas commander un plat épuisé comme la **Calzone Truffe**, / et voit sa facture exacte de **38 DT** avant de valider. »*
 
-**Transition :** *Molka passe directement à la slide 7 (le cockpit client).*
+### 🟨 SLIDE 5 — `3.2 Fonctionnalités : Restaurateur & Administrateur` *(Molka)*
+- **Idée clé :** Le Restaurateur gère ses menus, les **6 états** (`En attente → Acceptée → En prép. → En livr. → Livrée / Annulée`) et ses KPIs (`138 DT` + Top Plats). L’Admin modère et supervise toute la plateforme.
+- **Si on te questionne :**  
+  > *« Le restaurateur suit ses commandes en **6 états** et son chiffre d’affaires de **138 DT**, / et l’admin supervise toute la plateforme. »*
 
-**Explication en français simple :**  
-Le site offre une belle expérience visuelle moderne sur ordinateur comme sur téléphone (390 px de large), tout en laissant l’utilisateur cliquer sur « Passer l’intro → » s’il veut aller plus vite.
+### 🟩 SLIDE 6 — `4.1 Choix technologiques & critères` *(Farah)*
+- **Idée clé :**
+  - **Angular 22** (Standalone, Signals, Guards, TypeScript) → **Maintenabilité**
+  - **Node.js & Express.js** (JS unifié, API REST, JWT/RBAC) → **Performance**
+  - **MongoDB & Mongoose** (5 collections `User · Restaurant · Category · Dish · Order`, Pattern Snapshot) → **Intégrité**
+  - **Tailwind v4 & GSAP/Lenis** → **Ergonomie**
+- **Si on te questionne :**  
+  > *« Nous avons choisi **Angular 22** pour la maintenabilité, / **Node/Express** pour la performance, / **MongoDB** avec le **Pattern Snapshot** pour l’intégrité des prix, / et **Tailwind** pour le responsive. »*
 
----
+### 🟩 SLIDE 7 — `4.2 Sécurité serveur & preuve par les tests` *(Farah)*
+- **Idée clé :** Total TTC recalculé **100 % côté serveur**, **12 règles métier**, cycle **6 états** (`Annulée` uniquement depuis `En attente`, jamais après `Livrée`), **31 tests PASS** (`13 Jest API` avec `mongodb-memory-server` + `18 Angular Vitest`).
+- **Si on te questionne :**  
+  > *« Le serveur recalcule toujours le vrai prix depuis **MongoDB**, / une commande livrée ne peut jamais être annulée, / et nos **31 tests automatisés** passent à 100 %. »*
 
-### 🟨 SLIDE 7 — `Cockpit Client` *(Molka Bejaoui)*
+### 🟪 SLIDE 8 — `5. Démonstration Live (Scénario p. 15)` *(Amal)*
+- **Idée clé :** 4 étapes : `01 start-foodexpress.bat` → `02 Client Démo : Pizza House (2 Margherita + 1 Coca-Cola = 38 DT, Calzone bloquée)` → `03 Restaurateur (Acceptée → En préparation → En livraison)` → `04 Vérification Client & KPIs Admin`.
+- **Si on te questionne :**  
+  > *« Notre démo suit exactement la **page 15 du cahier des charges** : / commande **Pizza House à 38 DT**, / traitement restaurateur, / puis suivi client et admin. »*
 
-**Ce qui est écrit sur la slide :**
-- **Cockpit Client**
-- **Filtres instantanés**
-- **Plat épuisé bloqué (Calzone Truffe)**
-- **Total live 38 DT**
-- Captures réelles : Catalogue restaurants + Menu Pizza House avec facture à 38 DT.
+### 🟪 SLIDE 9 — `6.1 Conclusion & Bilan` *(Amal)*
+- **Idée clé :** **7 modules**, **12 règles serveur**, **31 tests PASS**, **Responsive Desktop & Mobile 390px**, travail maîtrisé par les 4 membres.
+- **Si on te questionne :**  
+  > *« Le bilan est complet : / **7 modules**, **12 règles serveur**, **31 tests PASS**, / et un site **responsive 390px**. »*
 
-**Astuce « Lire + ajouter quelques mots » :**
-> « Voici le **Cockpit Client**. / Des **filtres instantanés** pour trouver un restaurant. / Un **plat épuisé est bloqué**, / par exemple la **Calzone Truffe**. / Et à droite, le **Total live** affiche **38 DT**. »
-
-**Transition :** *Molka passe la parole à **Amal** pour les espaces Restaurateur & Admin et la démo.*
-
-**Explication en français simple :**  
-Le client filtre les restaurants en direct, voit immédiatement les plats indisponibles grisés/bloqués (`Calzone Truffe`), et voit sa facture se mettre à jour en temps réel (`38 DT`) avant de commander.
-
----
-
-### 🟪 SLIDE 8 — `Pilotage Restaurateur & Admin.` *(Amal Benjamaa)*
-
-**Ce qui est écrit sur la slide :**
-- **Pilotage Restaurateur & Admin.**
-- **KPIs temps réel** — *Performance suivie en direct*
-- **Top Plats** — *Vos meilleurs plats en un coup d'œil*
-- **Supervision des 6 statuts** — *Visibilité totale sur chaque commande*
-- Captures réelles : Espace Restaurateur + Espace Administration.
-
-**Astuce « Lire + ajouter quelques mots » :**
-> « Côté gestion, nous avons le **Pilotage Restaurateur et Admin**. / Des **KPIs temps réel**, / le classement des **Top Plats**, / et la **supervision des 6 statuts** sur chaque commande. »
-
-**Transition :** *Amal lance la slide 9 pour démarrer la démonstration live.*
-
-**Explication en français simple :**  
-Le restaurateur suit ses ventes, ses meilleurs plats et gère ses commandes ; l’administrateur supervise toute la plateforme (utilisateurs, restaurants, revenus globaux et statuts).
+### 🟪 SLIDE 10 — `6.2 Perspectives V2 & Questions` *(Amal)*
+- **Idée clé :** 4 évolutions V2 : `01 Socket.io` (notifications temps réel), `02 Konnect / Stripe` (paiement réel), `03 GPS livreur sur carte`, `04 Avis clients vérifiés`.
+- **Si on te questionne :**  
+  > *« Pour la **V2**, nous prévoyons **Socket.io**, / le paiement **Konnect ou Stripe**, / le **suivi GPS**, / et les **avis vérifiés**. »*
 
 ---
 
-### 🟪 SLIDE 9 — `Place à la Démo Live !` *(Amal Benjamaa)*
+## 4. Kit Anti-Blocage (si j’oublie un mot en français)
 
-**Ce qui est écrit sur la slide :**
-- **Place à la Démo Live !**
-- **01** Lancement rapide (`start-foodexpress.bat`)
-- **02** Commande en direct (`Pizza House 38 DT`)
-- **03** Flux restaurateur (`De la commande à la préparation`)
-- **04** Suivi client & admin (`Monitoring en temps réel`)
-- **Merci, prêts pour vos questions !**
+Ne panique jamais. Utilise une de ces **4 phrases courtes et polies** :
 
-**Astuce « Lire + ajouter quelques mots » :**
-> « **Place à la démo live !** / En **4 étapes** : / lancement rapide avec **start-foodexpress.bat**, / commande **Pizza House à 38 DT**, / traitement côté **restaurateur**, / et **suivi client et admin** en temps réel. / **Merci, nous sommes prêts pour vos questions !** »
+1. **Pour gagner 2 secondes :**  
+   > *« Bonne question. / Pour résumer simplement... »*
+2. **Pour montrer l’app en vrai :**  
+   > *« C’est un point important — / je peux vous le montrer directement dans la démo. »*
+3. **Si c’est technique (prix / sécurité / données) :**  
+   > *« Tout est vérifié côté serveur / dans **Node.js** et **MongoDB**. »*
+4. **Si c’est une question de détail sur une autre partie :**  
+   > *« Je résume l’essentiel : [1 phrase], / et **Molka / Farah / Amal** peut aussi ajouter un détail technique si besoin. »*
 
-**Explication en français simple :**  
-C’est le plan clair de la démonstration en direct devant le jury, suivi du moment des questions.
-
----
-
-## 3. Kit Anti-Blocage (si j’oublie un mot ou si Mme Souissi pose une question)
-
-Ne panique jamais si tu oublies un mot en français. Utilise une de ces **4 phrases courtes et polies** :
-
-1. **Si tu veux montrer la pratique :**  
-   > *« C’est un point important — je peux vous le montrer directement dans la démo. »*
-2. **Si tu as besoin de 2 secondes pour réfléchir :**  
-   > *« Bonne question. Pour résumer simplement... »*
-3. **Si c’est sur le code ou la base de données :**  
-   > *« Tout est vérifié côté serveur dans Node.js et MongoDB. »*
-4. **Si la question concerne la partie d’une coéquipière :**  
-   > *« Sur cette partie précise, Farah / Molka / Amal peut aussi compléter si besoin. »*
+### 4 Mini-Réponses Flash (Questions fréquentes de Mme Souissi)
+- **« Quelle est votre valeur ajoutée par rapport aux autres apps ? »**  
+  > *« La **Facture Live en 3 colonnes**, / le calcul **100 % serveur** avec **Snapshot des prix**, / **zéro commission opaque**, / et le bouton **Passer l’intro**. »*
+- **« Pourquoi le Pattern Snapshot dans `Order.items[]` ? »**  
+  > *« Pour garder le vrai prix payé par le client, / même si le restaurant change son menu plus tard. »*
+- **« Comment protégez-vous les routes et les rôles ? »**  
+  > *« Côté Front avec **authGuard** et **roleGuard**, / et côté Back avec **JWT**, **bcrypt** et **RBAC**. »*
+- **« Vos 31 tests touchent-ils la vraie base de données ? »**  
+  > *« Non, les **13 tests API** tournent dans **mongodb-memory-server** en mémoire RAM, / et les **18 tests Front** tournent avec **Vitest**. »*
 
 ---
 
-### Mini-Réponses Flash (au cas où Mme Souissi te questionne sur tes Slides 1–3)
-
-- **Question : « Pourquoi un Snapshot dans `Order.items[]` ? »**  
-  > *« Pour garder le vrai prix payé par le client, / même si le restaurant change ses prix plus tard. »*
-- **Question : « Quelles sont vos 5 collections MongoDB ? »**  
-  > *« Nous avons **User**, **Restaurant**, **Category**, **Dish** et **Order**, / exactement comme notre diagramme UML. »*
-- **Question : « Comment protégez-vous les routes Angular ? »**  
-  > *« Avec **authGuard** pour vérifier la connexion / et **roleGuard** pour vérifier le rôle : client, restaurateur ou admin. »*
-- **Question : « Pourquoi recalculer le total côté serveur ? »**  
-  > *« Pour éviter la triche depuis le navigateur. / Le serveur lit les vrais prix dans MongoDB. »*
-
----
-
-> **Tu as déjà tout construit, testé et vérifié. Respire, lis la slide, ajoute 3 petits mots, et laisse FoodExpress parler pour toi !**
+> **Tu as tout construit, testé et vérifié. Respire sur chaque `/`, lis la slide, ajoute 3 petits mots, et laisse FoodExpress parler pour toi !**

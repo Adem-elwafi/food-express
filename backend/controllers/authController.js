@@ -12,7 +12,7 @@ function signToken(user) {
 
 async function register(req, res, next) {
   try {
-    const { nom, prenom, email, telephone, password, confirmation } = req.body;
+    const { nom, prenom, email, telephone, password, confirmation, requestRestaurateur } = req.body;
 
     if (!nom || !prenom || !email || !telephone || !password || !confirmation) {
       return res.status(400).json({ message: 'Tous les champs obligatoires doivent être renseignés.' });
@@ -37,6 +37,8 @@ async function register(req, res, next) {
       return res.status(409).json({ message: 'Cette adresse email est déjà utilisée.' });
     }
 
+    const wantsRestaurateur = requestRestaurateur === true;
+
     // Module 1 Rule: Le compte créé possède par défaut le rôle Client.
     const user = await User.create({
       nom: String(nom).trim(),
@@ -45,6 +47,7 @@ async function register(req, res, next) {
       telephone: String(telephone).trim(),
       password,
       role: 'client',
+      restaurateurStatus: wantsRestaurateur ? 'pending' : 'none',
       isActive: true,
     });
 
@@ -52,7 +55,9 @@ async function register(req, res, next) {
     return res.status(201).json({
       token,
       user: user.toJSON(),
-      message: 'Inscription réussie',
+      message: wantsRestaurateur
+        ? 'Inscription réussie ! Votre demande de compte Restaurateur est en attente de validation par un administrateur.'
+        : 'Inscription réussie',
     });
   } catch (err) {
     next(err);
